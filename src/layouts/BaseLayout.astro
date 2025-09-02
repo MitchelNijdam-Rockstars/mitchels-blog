@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ImageLightbox from '../components/ImageLightbox.svelte';
 
 export interface Props {
   title: string;
@@ -25,6 +26,8 @@ const { title, description, permalink, current } = Astro.props;
 
     <Footer />
   </div>
+
+  <ImageLightbox client:load />
 </body>
 </html>
 
