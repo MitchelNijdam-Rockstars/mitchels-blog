@@ -1,7 +1,7 @@
 ---
 title: My ideal (full)stack in 2026
 slug: my-ideal-stack-2026
-publishDate: 2 January 2026
+publishDate: 24 January 2026
 description: |
   Since no one asked: here is my ideal stack for building applications in 2026, based on my experience and the current 
   state of technology.
@@ -105,6 +105,8 @@ to k8s a breeze. Give teams power over their own applications!
 > Why GitOps in 2026?
 > - It empowers devops teams to self-service their own applications
 > - History is tracked, allowing easy rollbacks and change management
+
+![gitops workflow](/assets/blog/6-my-ideal-stack-in-2026/gitops-flow.webp)
 
 ## CI/CD
 
