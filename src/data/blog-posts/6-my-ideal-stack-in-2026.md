@@ -3,7 +3,7 @@ title: My ideal (full)stack in 2026
 slug: my-ideal-stack-2026
 publishDate: 24 January 2026
 description: |
-  Since no one asked: here is my ideal stack for building applications in 2026, based on my experience and the current 
+  Here is my ideal stack for building applications in 2026, based on my experience and the current 
   state of technology.
 tags: [ programming, opinion, kotlin, spring-boot, angular ]
 ---
@@ -121,17 +121,31 @@ me as it is well-integrated in GitHub, is relatively simple and the pipelines ru
 
 ## AI Assistance
 
-As the AI tooling has evolved over the last years, and keeps developing, I expect this pick will be the least
-future-proof. GitHub Copilot is so well integrated in my development workflow, that not having it feels naked.
+The AI tooling has evolved greatly over the last years and keeps developing, so I expect this pick will be the least
+future-proof. First is my good ald friend: GitHub Copilot. It is so well integrated in my development workflow  
+that not having copilot feels... naked. GitHub Copilot sits as a plugin in my IDEA (IntelliJ IDEA) and helps me with the
+following:
 
-Claude Code is relatively new for me, but I am amazed with the agentic capabilities. Especially in large projects,
-Claude is really useful with bigger questions and tasks. Combined with
-the [Claude Skills](https://code.claude.com/docs/en/skills) it's a powerful assistant. Too bad it still makes rookie
-mistakes, but that is the state of LLMs at the moment.
+- Completes lines or functions based on the context
+- Allows me to quickly ask questions about the project
+- The new agent mode can implement larger tasks
+- Reviews Pull Request in GitHub web
+
+Claude Code is relatively new for me, but I am amazed with the agentic capabilities so far. Especially in large
+projects, Claude is a beast at agentic tasks. Searching files, executing commands, writing code, it can do it all.
+Combined with the [Claude Skills](https://code.claude.com/docs/en/skills) which allows you to create sub-agents for
+specific and recurring tasks, it's a powerful assistant.
+
+> One cool use case that Claude Skills is helping me with is creating a test plan for my change. It will look at the
+> changed code and understands how the end-to-end flow will be affected. It suggests changes to the e2e test or commands
+> to run specific tests.
+
+Unfortunately, AI always hides rookie mistakes in its responses, making it both useful and a liability.
 
 > Why these in 2026?
 > - Claude Code has momentum and Anthropic is cooking with their new LLM models
 > - Command line is the new UX
+> - GitHub Copilot is high quality and well integrated
 
 ## Conclusion
 
