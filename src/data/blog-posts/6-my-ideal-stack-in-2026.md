@@ -24,7 +24,7 @@ you ask me :)
 
 ## Backend
 
-At my university I was taught mostly Java 8 and C, and got in touch a little bit with PHP, Javascript and Python.
+At my university I was taught mostly Java 8 and C, and got in touch a little bit with PHP, JavaScript and Python.
 Java stuck with me the most, especially because the compiler made me feel like a helper, pointing out mistakes before
 they could hit the running code.
 
@@ -81,7 +81,7 @@ community.
 
 When building a distributed system with microservices and high workload, real-time data processing is not only
 a good business case, it's vital for a scalable system. My pick for streaming platform is Apache Kafka. Although there
-are many things to consider when configuring a Kafka cluster, it's so feature rich, performent and well-supported that
+are many things to consider when configuring a Kafka cluster, it's so feature rich, performant and well-supported that
 other platforms seem pale in comparison.
 
 For example, compared to RabbitMQ that delivers the messages and then deletes them, Kafka allows consumers to replay
