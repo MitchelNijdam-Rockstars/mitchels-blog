@@ -1,15 +1,20 @@
 ---
 name: new-blog
-description: Scaffold a new blog post for this Astro blog — creates the markdown file in src/data/blog-posts/ with valid frontmatter and the matching image folder under public/assets/blog/, and wires up images dropped into that folder. Use when asked to start, create, or scaffold a new blog post / article / draft, or to add images to an existing draft.
+description: Scaffold a new blog post for this bilingual Astro blog — creates the markdown file in src/data/blog-posts/<lang>/ with valid frontmatter and the matching image folder under public/assets/blog/, wires up images dropped into that folder, and sets up the Dutch or English counterpart of an existing post. Use when asked to start, create, or scaffold a new blog post / article / draft, to add images to an existing draft, or to translate a post into the other language.
 ---
 
 # New blog post
 
-Creates an empty post skeleton and handles its images. Writing the post itself is not part of this
-skill.
+Creates an empty post skeleton and handles its images. Writing a *new* post is not part of this
+skill — the one exception is step 8, where the prose already exists and is only being carried into
+the other language.
 
 Steps 1–6 scaffold the post. Step 7 wires up images and can be run on its own later, whenever the
 user drops new files into an existing post's folder.
+
+**If the user is asking for the Dutch or English version of a post that already exists, go straight
+to step 8** — that path reuses the original's filename, date and tags instead of interviewing for
+new ones.
 
 ## 1. Collect input
 
@@ -21,11 +26,6 @@ Ask the user for (in one question, unless already given in the prompt):
 - **Subjects** — comma-separated list, becomes `tags`.
 
 Do not invent these. If the user only gave a topic sentence, propose a slug and tags and confirm.
-
-**If this is a translation of an existing post**, skip straight to step 5: reuse the *existing*
-filename (`<N>-<name>.md`) under the other language's folder — that filename is what pairs the two
-versions — but give it a slug in the target language. The image folder is shared, so there is
-nothing to create there.
 
 Existing tags in use (prefer reusing over inventing near-duplicates):
 `AI`, `angular`, `backend`, `blog`, `climate`, `ethics`, `java`, `kotlin`, `opinion`, `personal`,
@@ -150,6 +150,13 @@ Do not commit. When the user asks for a commit later, the convention is `Blog <N
 Run this when the user has put files in the post's image folder and asks to process them. It also
 works standalone for any older post — just resolve `<N>-<name>` from the post they mean.
 
+One image folder serves both language versions, so **check which of them exist** before appending
+anything:
+
+```bash
+ls src/data/blog-posts/*/<N>-<name>.md
+```
+
 **Do not ask the user to paste or drag images into the chat.** A pasted image arrives as an
 attachment with no path on disk, so it cannot be copied into the repo — it only burns context. Files
 in the folder (or an absolute path the user gives, e.g. something still in `~/Downloads`) are the
@@ -196,5 +203,62 @@ instead.
    the user's existing prose; only append. If an image is already linked somewhere in the post, leave
    that line alone and do not duplicate it.
 
+   **Append to every language version that exists**, each with alt text in that post's own language:
+   the same `/assets/blog/<N>-<name>/…` path, `![Camunda parallel gateway migration]` in `en/` and
+   `![Migratie van een Camunda parallel gateway]` in `nl/`. Skipping the Dutch file leaves its images
+   silently missing.
+
 6. **Report** the final filenames, anything converted, and remind the user to move the appended lines
    into position and delete the `<!-- images to place -->` marker before publishing.
+
+## 8. Translate an existing post
+
+Run this instead of steps 1–6 when the user wants a post that already exists in one language to
+exist in the other. There is no interview: everything except the prose and the slug is inherited
+from the original.
+
+1. **Resolve the original** and read it in full.
+
+   ```bash
+   ls src/data/blog-posts/*/
+   ```
+
+2. **Create `src/data/blog-posts/<target-lang>/<SAME-FILENAME>.md`.** The filename must match the
+   original character for character — that is what pairs the two versions and makes the header
+   language switcher link them. The image folder is shared, so there is nothing to create there.
+
+3. **Frontmatter:**
+
+   | Field | Rule |
+   |---|---|
+   | `title` | Translate. Keep any emoji. Quote the value if it contains a colon. |
+   | `slug` | Translate to a natural slug in the target language, and **check it collides with nothing**: the loader uses `slug` as the collection entry id, so the two versions must not share one. |
+   | `publishDate` | Copy unchanged. |
+   | `description` | Translate, keeping the `description: \|` block form if the original uses it. |
+   | `tags` | Copy unchanged — tags are shared technical labels, not prose, and translating them splits the tag filter into two disjoint sets. |
+
+4. **Body** — keep the structure identical: same heading levels and order, same paragraph breaks,
+   lists and blockquotes, so the two versions stay diffable. Then:
+
+   - Image links keep the *same* `/assets/blog/<N>-<name>/…` paths; translate only the alt text.
+   - Code blocks are untouched, including comments and string literals.
+   - URLs stay as they are; link text is translated.
+   - Verbatim quotations from external sources (e.g. the Wikipedia definition in
+     `2-syntactic-sugar.md`) stay in their original language — translating someone else's quoted
+     words misrepresents the source. Translate the prose around them.
+
+5. **Voice** — Mitchel is a Dutch native, so an English→Dutch translation is restoring his first
+   language, not producing a formal translation:
+
+   - Address the reader as **"je"**, never "u".
+   - First person, plain and concrete, opinionated. Keep the jokes and the asides.
+   - Keep the English terms Dutch developers actually say (deployment, pipeline, low code, stack,
+     framework). Forcing Dutch equivalents reads as stilted.
+   - Do not render English idiom word for word — rewrite the sentence the way a Dutch person would
+     say it. Short punchy sentences stay short.
+
+6. **Verify** with `npm run build`: it must emit a `/nl/blog/<slug>/index.html` line for the new post
+   and must not warn about duplicate collection ids (that warning means two posts share a slug).
+
+7. **Report** the new file path, its URL, and that the switcher now links the two versions. Do not
+   commit. Say plainly that the translation is a first pass for the user to edit to their liking.

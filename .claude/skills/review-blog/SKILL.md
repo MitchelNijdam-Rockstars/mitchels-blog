@@ -13,20 +13,26 @@ If the user already named a post in the prompt (a slug, a number prefix, a title
 resolve it and skip to step 2. Otherwise list the three most recent:
 
 ```bash
-for f in $(ls src/data/blog-posts/*/*.md | sort -rV | head -3); do grep -H -E '^(title|publishDate):' "$f"; done
+for f in $(ls src/data/blog-posts/*/*.md | sort -t/ -k5 -rV | head -6); do grep -H -E '^(title|publishDate):' "$f"; done
 ```
 
-Posts live in a folder per language (`en/`, `nl/`). Include the language in the list when both
-versions of a post exist, and review the language the user asked for — a Dutch post is judged as
-Dutch writing, not as a translation of the English one.
+Posts live in a folder per language (`en/`, `nl/`), and the same post can exist in both. Sort on the
+*filename* field (`-t/ -k5`) as above, not on the whole path — a plain `sort -rV` orders every `nl/`
+path above every `en/` one and hides the English posts entirely. The `head -6` covers three posts
+that may each have two language versions; group the output by filename and take the three most
+recent distinct filenames.
 
-Present them as a numbered list, newest first, so the user can answer with just `1`:
+Present them as a numbered list, newest first, so the user can answer with just `1`. Show which
+languages exist, and ask which one to review only when both do:
 
 ```
-1. My ideal (full)stack in 2026 — 2026-01-24 (en/6-my-ideal-stack-in-2026.md)
-2. Is low code back... with AI? — 2025-12-18 (en/5-is-low-code-back.md)
-3. Camunda tradeoffs — 2025-07-02 (en/4-camunda-tradeoffs.md)
+1. My ideal (full)stack in 2026 — 2026-01-24 (6-my-ideal-stack-in-2026.md — en, nl)
+2. Is low code back... with AI? — 2025-12-18 (5-is-low-code-back.md — en)
+3. Camunda tradeoffs — 2025-07-02 (4-camunda-tradeoffs.md — en)
 ```
+
+A Dutch post is judged as Dutch writing, not as a translation that has to track the English one
+sentence for sentence.
 
 Add one line offering older posts if none of the three is the one they meant. Ask nothing else — one
 question, then wait.
@@ -38,6 +44,15 @@ are the voice baseline: Mitchel writes in the first person, plain and concrete, 
 examples and numbers. In English posts he is a Dutch native writing a second language, so watch for
 literal translations of Dutch idiom; in Dutch posts watch for the opposite — unnecessary anglicisms
 where a normal Dutch word exists. Reviewing without that baseline produces generic blog advice.
+
+If that language has fewer than two other posts — likely for Dutch early on — fall back to the English
+ones for the voice baseline, but say so in the review and keep judging the Dutch as Dutch. Voice
+carries across languages; phrasing does not.
+
+**If the post has a counterpart in the other language** (same filename in the other folder), read it
+too and flag anything where the two have drifted apart in meaning, or where the Dutch reads as a
+word-for-word rendering of the English rather than as something written in Dutch. Do not flag mere
+differences in length or sentence order — those are fine.
 
 Use the baseline to judge, not to homogenise:
 
@@ -113,9 +128,14 @@ paragraph? Give a concrete alternative for any that miss.
 2. suggestion 2
 ```
 
-Under **Grammar**, watch specifically for Dutch-influenced English: false friends, calqued idioms,
-comma splices where Dutch would take a comma, and `actually` / `eventually` / `sympathetic` used in
-the Dutch sense.
+Under **Grammar**, what to watch for depends on the language of the post:
+
+- **English posts** — Dutch-influenced English: false friends, calqued idioms, comma splices where
+  Dutch would take a comma, and `actually` / `eventually` / `sympathetic` used in the Dutch sense.
+- **Dutch posts** — anglicisms where ordinary Dutch exists, English word order in subordinate
+  clauses, `u` where the rest of the post uses `je`, and missing or wrong `de`/`het`. Leave the
+  English technical vocabulary Dutch developers actually use (deployment, pipeline, low code,
+  framework) alone — flagging those as anglicisms is noise.
 
 ## 5. Hard rule: change nothing
 
