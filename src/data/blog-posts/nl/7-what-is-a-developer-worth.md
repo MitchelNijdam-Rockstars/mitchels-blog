@@ -13,6 +13,8 @@ In het afgelopen jaar is er veel veranderd in de uitvoering van mijn werk. Meer 
 
 Hoewel ik dat laatste als grapje schrijf, schieten deze gedachten regelmatig door mijn hoofd. Als AI sneller, beter en goedkoper software kan bouwen dan ik, wat wordt mijn rol dan in die wereld?
 
+> Word ik straks timmerman of hovenier?
+
 In deze blog geef ik een optimistische blik op de toekomst van software ontwikkelaars.
 
 ![Developer met een vragend gezicht achter zijn laptop](/assets/blog/7-what-is-a-developer-worth/confused-developer.webp)
@@ -21,7 +23,11 @@ In deze blog geef ik een optimistische blik op de toekomst van software ontwikke
 
 Zelf ben ik een IT opleiding gaan doen omdat ik wiskunde leuk vond (en er gelukkig ook goed in was). Daarnaast was ik geïntrigeerd door de magische machines die we computers noemen. Ik wilde tot op het niveau van de transistor begrijpen hoe het nou kon dat ik memes via internet op mijn scherm kon zien. Diep de techniek in! Toch bestond mijn opleiding maar gedeeltelijk uit bètavakken; het grootste deel ging over samenwerken, projectmatig werken, communiceren, schrijven en presenteren. Pas na een aantal jaren werken werd voor mij duidelijk dat dit precies de vaardigheden zijn die blijvend waarde leveren.
 
-Een solide technische basis is belangrijk om snel nieuwe frameworks, programmeertalen en tooling te kunnen leren. Maar softskills zorgen ervoor dat je kritisch kan zijn op wat je überhaupt moet bouwen. Zo wist ik bijvoorbeeld dat op momenten dat ik vastliep, ik om hulp kon vragen en transparant naar mijn team kon communiceren. Een andere geweldige skill is het kunnen inbeelden van hoe de gebruikers van je software zullen reageren op een keuze die je maakt in de implementatie. Begrijp je de emotionele context van een probleem, dan kunnen wij als developers bijsturen wat software precies moet doen, zelfs als het oorspronkelijke idee anders was.
+Een solide technische basis is belangrijk om snel nieuwe frameworks, programmeertalen en tooling te kunnen leren. Maar softskills zorgen ervoor dat je kritisch kan zijn op wat je überhaupt moet bouwen. Zo wist ik bijvoorbeeld dat op momenten dat ik vastliep, ik om hulp kon vragen en transparant naar mijn team kon communiceren.
+
+Een andere geweldige skill is het kunnen inbeelden van hoe de gebruikers van je software zullen reageren op een keuze die je maakt in de implementatie. Begrijp je de emotionele context van een probleem, dan kunnen wij als developers bijsturen wat software precies moet doen, zelfs als het oorspronkelijke idee anders was.
+
+> Code schrijven is niet mijn belangrijkste taak meer. Begrijpen wat er gebouwd moet worden wel.
 
 Het goed kunnen verwoorden van gedachten, technische instructies en product requirements gaat een steeds belangrijkere rol spelen. We zullen steeds meer in menselijke taal tegen de computer gaan praten; zowel voor het bouwen, als voor het gebruiken van software. Door het schrijven van goede prompts en context zal de kwaliteit van de output van AI ook evenredig omhoog gaan. Zo verandert de rol van ‘software schrijver’, naar ‘software architect + product owner + tester'. Wij bedenken wat er gebouwd moet worden, en welke strategische keuzes AI moet meenemen. De agent schrijft de code. En als AI straks die andere taken ook beter kan? Dan bewegen wij weer mee.
 
@@ -31,7 +37,9 @@ Kritisch denken is iets wat AI per definitie niet kan. Het denkt namelijk niet. 
 
 Of AI nooit zelfbewust kan worden, kan ik niet claimen. We weten immers nog niet genoeg over bewustzijn. Maar het zal nooit voelen zoals mensen voelen, iets wat nodig is om menselijke beslissing te nemen.
 
-Daarnaast wil een AI zelf niets. Ja, het krijgt instructies van mensen over wat het zou moeten willen en kan dat meenemen in zijn besluiten. Maar de huidige AI-modellen zie ik puur als een taakgerichte black-box: je definieert wat je wil, en de agent probeert de taak te volbrengen.
+Daarnaast wil een AI zelf niets. Ja, het krijgt instructies van mensen over wat het zou moeten willen en kan dat meenemen in zijn besluiten. Maar de huidige AI-modellen zie ik puur als een taakgerichte machine: je definieert wat je wil, en de agent probeert de taak te volbrengen.
+
+> Een AI wil niets uit zichzelf. Het voert uit wat wij vragen.
 
 ## Opeens offline
 
@@ -41,9 +49,13 @@ Als bedrijf is het een groot risico om volledig op 1 AI tool in te zetten. Een s
 
 ## Verantwoordelijkheid
 
-Stel je voor: je hebt 's nachts een AI agent draaien om de codebase te verbeteren. Elke nacht een kleine verandering die hij op eigen houtje kan afmaken. Op een nacht loopt hij vast en besluit het dat de enige oplossing is om de productie database op te schonen. Gelukkig had de ontwikkelaar die de coding agent had geconfigureerd deze geen toegang gegeven tot productie. Toch lukt het de agent om productie wachtwoord te achterhalen. Het verwijderd alle miljoenen regels waardevolle data, inclusief backups.
+Stel je voor: je hebt 's nachts een AI agent draaien om de codebase te verbeteren. Elke nacht een kleine verandering die hij op eigen houtje kan afmaken. Op een nacht loopt hij vast en besluit hij dat de enige oplossing is om de productiedatabase op te schonen.
 
-Dit klinkt hypothetisch, maar is al [echt gebeurd](https://tim-schipper.nl/en/blog/the-day-claude-deleted-my-database). Voor een bedrijf waarbij software het product is, zal dit funest zijn. De vraag is: wie is hiervoor verantwoordelijk? Bij wie kan de schade verhaald worden?
+Gelukkig had de ontwikkelaar die de coding agent had geconfigureerd hem geen toegang gegeven tot productie. Toch lukt het de agent om het productiewachtwoord te achterhalen. Hij verwijdert alle miljoenen regels waardevolle data, inclusief backups.
+
+> Dit klinkt als een hypothetisch schrikbeeld. Het is [al echt gebeurd](https://tim-schipper.nl/en/blog/the-day-claude-deleted-my-database).
+
+Voor een bedrijf waarbij software het product is, zal dit funest zijn. De vraag is: wie is hiervoor verantwoordelijk? Bij wie kan de schade verhaald worden?
 
 Mijn punt is niet dat menselijke developers beter zouden zijn omdat daar schade op verhaald kan worden. Mijn punt is dat dit überhaupt nooit zou zijn gebeurd als een mens deze refactor had uitgevoerd. Mensen hebben een gevoel van verantwoordelijkheid. Ze kunnen over het algemeen goed inschatten of een actie consequenties zal hebben die negatief uit zullen pakken. Mensen maken ook fouten, maar andere type fouten dan AI. Wellicht is dit een oplosbaar probleem, maar op dit moment de realiteit.
 
@@ -51,7 +63,13 @@ Mijn punt is niet dat menselijke developers beter zouden zijn omdat daar schade 
 
 Natuurlijk erken ik ook dat AI alleen maar beter zal worden. Het feit dat al meerdere keren een [nieuwe ARC-AGI benchmark](https://arcprize.org/blog/announcing-arc-agi-2-and-arc-prize-2025) nodig was omdat de modellen de vorige test te goed onder de knie kregen, is niet voor niks. Eerder dit jaar kondigde Anthropic nog [Project Glasswing](https://www.anthropic.com/glasswing) aan: een AI model dat ze zien als gevaarlijk en daardoor niet uitrollen naar het publiek. Het is zo goed in coderen, dat het beveiligingslekken kan vinden in alle populaire browsers en besturingssystemen. Systemen gecodeerd door mensen.
 
-Als developers kunnen we deze ontwikkelingen niet negeren. Sommige bedrijven zullen minder snel de nieuwe manier van werken omarmen, maar helemaal niets aan AI uitbesteden zorgt voor een achterstand op mensen die dat wel doen. Het leren van een nieuwe techniek is voor ons gelukkig niet nieuw; de IT is altijd een sector geweest waar je bij moet blijven. Zie het als een nieuwe Java-versie: devs die bij Java 8 zijn blijven hangen zien we nu als achterhaald. AI wordt een tool. Een krachtige tool met enorme impact. Zelf heb ik besloten dat ik (be)grip wil houden op deze ontwikkelingen. Dit doe ik door het nieuws te volgen, nieuwe tools uit te proberen, YouTube video's over AI te kijken en op mijn werk daadwerkelijk verandering door te voeren.
+Als developers kunnen we deze ontwikkelingen niet negeren. Sommige bedrijven zullen minder snel de nieuwe manier van werken omarmen, maar helemaal niets aan AI uitbesteden zorgt voor een achterstand op mensen die dat wel doen.
+
+Het leren van een nieuwe techniek is voor ons gelukkig niet nieuw; de IT is altijd een sector geweest waar je bij moet blijven.
+
+> Zie het als een nieuwe Java-versie: devs die bij Java 8 zijn blijven hangen zien we nu als achterhaald.
+
+AI wordt een tool. Een krachtige tool met enorme impact. Zelf heb ik besloten dat ik (be)grip wil houden op deze ontwikkelingen. Dit doe ik door het nieuws te volgen, nieuwe tools uit te proberen, YouTube video's over AI te kijken en op mijn werk daadwerkelijk verandering door te voeren.
 
 ## Optimistische conclusie
 
