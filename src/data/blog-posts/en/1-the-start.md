@@ -2,11 +2,11 @@
 title: The start👋
 slug: the-start
 publishDate: 2025-04-17
-description: Follow my journey as developer, philosopher and human being.
+description: Follow my journey as developer, thinker and human being.
 tags: [personal, blog]
 ---
 
-Every end must have a beginning, so if you are reading this, welcome to my blog journey.
+Every end must have a beginning, so if you are reading this, welcome to my blog journey!
 
 The world is currently in a state of flux. AI is making headlines every day, changes in geopolitics 
 are having real impact on our lives and the climate crisis is becoming more and more apparent.
