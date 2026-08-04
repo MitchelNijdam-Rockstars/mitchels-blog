@@ -1,7 +1,7 @@
 ---
 title: My ideal (full)stack in 2026
 slug: my-ideal-stack-2026
-publishDate: 24 January 2026
+publishDate: 2026-01-24
 description: |
   Here is my ideal stack for building applications in 2026, based on my experience and the current 
   state of technology.

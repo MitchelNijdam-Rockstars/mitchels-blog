@@ -15,18 +15,24 @@ user drops new files into an existing post's folder.
 
 Ask the user for (in one question, unless already given in the prompt):
 
+- **Language** — `en` or `nl`. Defaults to `en`; only ask when the user has not made it obvious.
 - **Name / slug** — short kebab-case topic name, e.g. `is-low-code-back`. Used for the filename,
   the `slug` frontmatter field and the image folder.
 - **Subjects** — comma-separated list, becomes `tags`.
 
 Do not invent these. If the user only gave a topic sentence, propose a slug and tags and confirm.
 
+**If this is a translation of an existing post**, skip straight to step 5: reuse the *existing*
+filename (`<N>-<name>.md`) under the other language's folder — that filename is what pairs the two
+versions — but give it a slug in the target language. The image folder is shared, so there is
+nothing to create there.
+
 Existing tags in use (prefer reusing over inventing near-duplicates):
 `AI`, `angular`, `backend`, `blog`, `climate`, `ethics`, `java`, `kotlin`, `opinion`, `personal`,
 `programming`, `spring-boot`. Check the current set if unsure:
 
 ```bash
-grep -h '^tags:' src/data/blog-posts/*.md
+grep -h '^tags:' src/data/blog-posts/*/*.md
 ```
 
 If the user started from a topic rather than a slug, fold this into the step 2 interview and propose
@@ -63,11 +69,11 @@ they had in mind instead of cycling through more guesses.
 
 ## 3. Determine the number prefix
 
-Posts are prefixed with a sequence number. Take the highest existing prefix in
-`src/data/blog-posts/` and add 1:
+Posts are prefixed with a sequence number, shared across languages. Take the highest existing prefix
+in any language folder and add 1:
 
 ```bash
-ls src/data/blog-posts/
+ls src/data/blog-posts/*/
 ```
 
 `<N>` in the rest of this skill means that number. Note that the prefix is an authoring convention
@@ -75,22 +81,27 @@ only — it never appears in a URL. The URL comes from the `slug` field.
 
 ## 4. Compute the publish date
 
-Three days from today, formatted like `24 January 2026` (no leading zero, full month name — it must
-be parseable by `new Date(...)`):
+Three days from today, as an ISO date:
 
 ```bash
-date -v+3d "+%-d %B %Y"
+date -v+3d "+%Y-%m-%d"
 ```
+
+The date is formatted per language at render time (`24 January 2026` / `24 januari 2026`), so never
+write a human-readable date into the frontmatter. A translation keeps the *same* date as its
+original.
 
 ## 5. Create the files
 
-Create the image folder (empty for now; git will not track it until an image lands there):
+Create the image folder (empty for now; git will not track it until an image lands there). It is
+named after the markdown filename and is **shared by both language versions** — a translation reuses
+it rather than creating its own:
 
 ```bash
 mkdir -p public/assets/blog/<N>-<name>
 ```
 
-Create `src/data/blog-posts/<N>-<name>.md` with exactly this frontmatter and nothing else:
+Create `src/data/blog-posts/<lang>/<N>-<name>.md` with exactly this frontmatter and nothing else:
 
 ```markdown
 ---
@@ -106,7 +117,9 @@ Rules for the frontmatter — all five fields are required by the Zod schema in
 `src/content.config.js`, so none may be dropped:
 
 - `title` — as agreed in step 2. Quote it (`title: "..."`) when it contains a colon.
-- `slug` — the name from step 1, without the `<N>-` prefix.
+- `slug` — the name from step 1, without the `<N>-` prefix. **Must be unique across all languages**:
+  the content loader uses `slug` as the collection entry id, so a Dutch translation needs a genuinely
+  Dutch slug (`mijn-ideale-stack-2026`), not a copy of the English one.
 - `description` — as agreed in step 2. Use the block form when it runs past ~110 characters:
   ```markdown
   description: |
@@ -125,8 +138,10 @@ Tell the user:
   `public/assets/blog/<N>-<name>/` (Finder, screenshot, export — any format), then say "process the
   images" and step 7 renames, converts and links them. Give the full folder path so it can be pasted
   into Finder's Go → Go to Folder.
-- the URL the post will get: `/blog/<slug>`
+- the URL the post will get: `/blog/<slug>` for English, `/nl/blog/<slug>` for Dutch
 - any `TODO` fields still to fill in
+- if only one language exists so far: that the language switcher will show the other one as
+  unavailable until a file with the same name lands in the other language folder
 
 Do not commit. When the user asks for a commit later, the convention is `Blog <N>: <topic>`.
 

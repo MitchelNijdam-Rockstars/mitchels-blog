@@ -1,3 +1,10 @@
+---
+import { defaultLang } from '../i18n/ui.js'
+import { localePath } from '../i18n/utils.js'
+
+const { lang = defaultLang } = Astro.props;
+---
+
 <style>
   img {
     display: block;
@@ -11,6 +18,6 @@
   }
 </style>
 
-<a href="">
+<a href={localePath(lang, '/')}>
   <img alt="Blog Logo" src="/assets/logo.webp" width="75" height="50" />
 </a>

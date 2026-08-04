@@ -1,7 +1,7 @@
 ---
 title: "The moral dilemma: AI usage vs. climate impact"
 slug: moral-dilemma-ai-climate-impact
-publishDate: 28 May 2025
+publishDate: 2025-05-28
 description: I love exploring the cutting edge of AI. But what is the impact of that funny little video I just generated?
 tags: [ AI, climate, ethics ]
 ---

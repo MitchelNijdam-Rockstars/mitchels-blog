@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { languages } from '../i18n/ui.js';
+import { localePath, useTranslations } from '../i18n/utils.js';
+
+export interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const alternates = Object.fromEntries(
+    Object.keys(languages).map((code) => [code, localePath(code, '/about')])
+);
+---
+
+<BaseLayout
+    title={t('about.pageTitle')}
+    description={t('about.pageDescription')}
+    alternates={alternates}
+    lang={lang}
+    current="about"
+>
+  <div class="container">
+    <h1>{t('about.heading')}</h1>
+    <figure class="about-image">
+      <img src="/assets/crest.webp" alt={t('about.imageAlt')} width="330">
+      <figcaption>
+        {t('about.imageCaption')}
+      </figcaption>
+    </figure>
+
+    <slot />
+  </div>
+</BaseLayout>
+
+<style>
+  .about-image {
+    float: right;
+    margin: -3em -7em 2em 2em;
+    max-width: 300px;
+  }
+
+  .about-image img {
+    border-radius: 8px;
+    margin-bottom: 1.5em;
+  }
+
+  @media (max-width: 1020px) {
+    .about-image {
+      float: none;
+      margin: 0 auto 2em;
+    }
+  }
+</style>

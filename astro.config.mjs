@@ -9,6 +9,14 @@ import rehypeExternalLinks from 'rehype-external-links'
 export default defineConfig({
   site: 'https://blog.mitchelnijdam.com',
   integrations: [mdx(), svelte()],
+  i18n: {
+    locales: ['en', 'nl'],
+    defaultLocale: 'en',
+    routing: {
+      // English keeps the original, unprefixed URLs; Dutch lives under /nl/.
+      prefixDefaultLocale: false,
+    },
+  },
   markdown: {
     shikiConfig: {
       theme: 'nord',

@@ -1,7 +1,7 @@
 ---
 title: The start👋
 slug: the-start
-publishDate: 17 April 2025
+publishDate: 2025-04-17
 description: Follow my journey as developer, philosopher and human being.
 tags: [personal, blog]
 ---

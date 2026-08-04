@@ -3,14 +3,26 @@ import { ClientRouter } from 'astro:transitions'
 import '../styles/fonts.css'
 import '../styles/global.css'
 
+import { defaultLang, ogLocales } from '../i18n/ui.js'
+import { absoluteUrl } from '../i18n/utils.js'
+
 export interface Props {
   title: string
   description: string
   permalink: string
+  lang?: string
+  // language code -> path, or null when this page has no version in that language
+  alternates?: Record<string, string | null>
 }
 
-const { title, description, permalink } = Astro.props
+const { title, description, permalink, lang = defaultLang, alternates = {} } = Astro.props
 const socialUrl = Astro.site.href + 'assets/social.png'
+
+const alternateLinks = Object.entries(alternates)
+  .filter(([, path]) => Boolean(path))
+  .map(([code, path]) => ({ code, href: absoluteUrl(path, Astro.site) }))
+
+const xDefault = alternates[defaultLang]
 ---
 
 <!-- Global Metadata -->
@@ -22,6 +34,13 @@ const socialUrl = Astro.site.href + 'assets/social.png'
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
+<link rel="canonical" href={permalink} />
+
+<!-- Language alternates -->
+{alternateLinks.map(({ code, href }) => (
+  <link rel="alternate" hreflang={code} href={href} />
+))}
+{xDefault && <link rel="alternate" hreflang="x-default" href={absoluteUrl(xDefault, Astro.site)} />}
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
@@ -29,6 +48,7 @@ const socialUrl = Astro.site.href + 'assets/social.png'
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={socialUrl} />
+<meta property="og:locale" content={ogLocales[lang]} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />

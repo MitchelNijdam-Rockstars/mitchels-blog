@@ -1,0 +1,71 @@
+---
+import { languageLabels, languages } from '../i18n/ui.js'
+import { useTranslations } from '../i18n/utils.js'
+
+export interface Props {
+  lang: string;
+  // language code -> path, or null when this page has no version in that language
+  alternates: Record<string, string | null>;
+}
+
+const { lang, alternates } = Astro.props
+const t = useTranslations(lang)
+---
+
+<div class="lang-toggle" role="group" aria-label={t('lang.label')}>
+  {Object.keys(languages).map((code) => {
+    const href = alternates[code]
+
+    if (code === lang) {
+      return <span class="lang current" aria-current="true">{languageLabels[code]}</span>
+    }
+
+    if (!href) {
+      return (
+          <span class="lang disabled" aria-disabled="true" title={t('lang.unavailable')}>
+            {languageLabels[code]}
+          </span>
+      )
+    }
+
+    return (
+        <a class="lang" href={href} hreflang={code} title={languages[code]}>
+          {languageLabels[code]}
+        </a>
+    )
+  })}
+</div>
+
+<style>
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding: 0.33em 0.67em;
+    gap: 0.6em;
+    border-radius: 99em;
+    background-color: var(--theme-code-inline-bg);
+    font-size: 0.8em;
+  }
+
+  .lang {
+    color: var(--theme-code-inline-text);
+    opacity: 0.5;
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  a.lang:hover {
+    opacity: 0.8;
+  }
+
+  .lang.current {
+    color: var(--theme-accent);
+    opacity: 1;
+  }
+
+  .lang.disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+  }
+</style>

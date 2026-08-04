@@ -1,0 +1,101 @@
+---
+import { render } from 'astro:content'
+import readingTime from 'reading-time'
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Bio from './Bio.astro';
+import { getTranslation, postPath } from '../i18n/posts.js';
+import { languages } from '../i18n/ui.js';
+import { absoluteUrl, formatDate, useTranslations } from '../i18n/utils.js';
+
+export interface Props {
+  post: any;
+  lang: string;
+}
+
+const { post, lang } = Astro.props;
+const t = useTranslations(lang);
+const { title, description, publishDate } = post.data;
+
+const minutes = Math.max(1, Math.ceil(readingTime(post.body).minutes));
+const { Content } = await render(post);
+
+// A post only has an alternate where a translation actually exists; the
+// switcher renders the missing one as disabled.
+const alternates = Object.fromEntries(
+    await Promise.all(
+        Object.keys(languages).map(async (code) => {
+          const translated = await getTranslation(post, code);
+          return [code, translated ? postPath(translated) : null];
+        })
+    )
+);
+
+const permalink = absoluteUrl(postPath(post), Astro.site);
+const fullTitle = `${title} - Mitchel's Blog`;
+---
+
+<BaseLayout
+    title={fullTitle}
+    description={description}
+    alternates={alternates}
+    lang={lang}
+    current="blog"
+>
+  <header>
+    <p>{formatDate(publishDate, lang)} ~ {minutes} {t('post.minRead')}</p>
+    <h1>{title}</h1>
+    <hr/>
+  </header>
+  <div class="container">
+    <article class="content">
+      <Content/>
+    </article>
+
+    <div class="share-buttons">
+      <a href={`https://www.linkedin.com/shareArticle?url=${encodeURIComponent(permalink)}`} target="_blank" rel="noopener noreferrer">{t('post.shareLinkedIn')}</a>
+      <a href={`https://x.com/intent/post?url=${encodeURIComponent(permalink)}&text=${encodeURIComponent(t('post.shareText') + title)}`} target="_blank" rel="noopener noreferrer">{t('post.shareX')}</a>
+      <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(permalink)}`} target="_blank" rel="noopener noreferrer">{t('post.shareFacebook')}</a>
+    </div>
+
+    <hr/>
+    <Bio lang={lang}/>
+  </div>
+</BaseLayout>
+
+<style>
+  header {
+    text-align: center;
+  }
+
+  header h1 {
+    margin-bottom: 0.7em;
+  }
+
+  header p {
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-family: var(--font-family-sans);
+    font-weight: 600;
+  }
+
+  header hr {
+    min-width: 100px;
+    width: 30%;
+  }
+
+  .share-buttons {
+    margin: 1em 0;
+    text-align: center;
+  }
+
+  .share-buttons a {
+    margin: 0 0.5em;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: bold;
+  }
+
+  .share-buttons a:hover {
+    text-decoration: underline;
+  }
+</style>

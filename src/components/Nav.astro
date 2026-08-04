@@ -1,6 +1,11 @@
 ---
 import ThemeToggleButton from './ThemeToggleButton.svelte';
-const { current = '' } = Astro.props;
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { useTranslations, localePath } from '../i18n/utils.js';
+import { defaultLang } from '../i18n/ui.js';
+
+const { current = '', lang = defaultLang, alternates = {} } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <style>
@@ -54,18 +59,30 @@ const { current = '' } = Astro.props;
     width: 75px;
   }
 
+  .lang-switcher-container {
+    margin-left: 10px;
+  }
+
   @media screen and (max-width: 520px) {
     .theme-toggle-container {
       margin-right: 1em;
+    }
+
+    a {
+      min-width: 0;
+      margin-left: 12px;
     }
   }
 
 </style>
 
 <nav>
-  <a class={current === "" ? "selected" : ""} href='/'>home</a>
-  <a class={current === "about" ? "selected" : ""} href='/about'>about</a>
-  <a class={current === "blog" ? "selected" : ""} href='/blog'>blog</a>
+  <a class={current === "" ? "selected" : ""} href={localePath(lang, '/')}>{t('nav.home')}</a>
+  <a class={current === "about" ? "selected" : ""} href={localePath(lang, '/about')}>{t('nav.about')}</a>
+  <a class={current === "blog" ? "selected" : ""} href={localePath(lang, '/blog')}>{t('nav.blog')}</a>
+  <div class="lang-switcher-container">
+    <LanguageSwitcher lang={lang} alternates={alternates} />
+  </div>
   <div class="theme-toggle-container">
     <ThemeToggleButton client:load />
   </div>

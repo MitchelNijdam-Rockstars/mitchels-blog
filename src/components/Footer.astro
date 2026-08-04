@@ -1,8 +1,16 @@
+---
+import { defaultLang } from '../i18n/ui.js'
+import { useTranslations } from '../i18n/utils.js'
+
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+---
+
 <footer>
   <span>
     &copy; {new Date().getFullYear()} Mitchel's Blog.
-    Powered by <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>.
-    Template by <a href="https://www.x.com/Charca" target="_blank" rel="noopener">Maxi Ferreira</a>.
+    {t('footer.poweredBy')} <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>.
+    {t('footer.templateBy')} <a href="https://www.x.com/Charca" target="_blank" rel="noopener">Maxi Ferreira</a>.
   </span>
 </footer>
 

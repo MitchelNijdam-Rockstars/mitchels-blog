@@ -1,8 +1,9 @@
 ---
 import Logo from './Logo.astro'
 import Nav from './Nav.astro'
+import { defaultLang } from '../i18n/ui.js'
 
-const { current = '' } = Astro.props;
+const { current = '', lang = defaultLang, alternates = {} } = Astro.props;
 ---
 
 <style>
@@ -22,6 +23,6 @@ const { current = '' } = Astro.props;
 </style>
 
 <header>
-  <Logo />
-  <Nav current={current} />
+  <Logo lang={lang} />
+  <Nav current={current} lang={lang} alternates={alternates} />
 </header>

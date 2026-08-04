@@ -1,7 +1,7 @@
 ---
 title: Is low code back... with AI?
 slug: is-low-code-back
-publishDate: 18 December 2025
+publishDate: 2025-12-18
 description: |
   Low code platforms have been around for a while, loved and hated. With the advancements of 
   generative AI, low code platforms are back - but different.

@@ -1,7 +1,7 @@
 ---
 title: Why syntactic sugar benefits developers and AI
 slug: syntactic-sugar
-publishDate: 5 May 2025
+publishDate: 2025-05-05
 description: Syntactic sugar in code intents to make it more expressive and hide complexity. I've heard sentiment that it is bad - and I disagree.
 tags: [ java, kotlin, AI, programming, opinion ]
 ---

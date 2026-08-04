@@ -1,81 +1,16 @@
 ---
-import { getCollection, render } from 'astro:content'
-import readingTime from 'reading-time'
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Bio from '../../components/Bio.astro';
+import BlogPostPage from '../../components/BlogPostPage.astro';
+import { getPosts } from '../../i18n/posts.js';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts')
+  const posts = await getPosts('en');
   return posts.map(p => ({
-    params: {slug: p.data.slug},
-    props: {post: p},
+    params: { slug: p.data.slug },
+    props: { post: p },
   }));
 }
 
-const {post} = Astro.props
-const {title, slug, description, publishDate} = post.data;
-const readingTimeEstimate = readingTime(post.body).text
-const permalink = `${Astro.site.href}/blog/${slug}`;
-const {Content} = await render(post)
-const fullTitle = `${title} - Mitchel's Blog`
+const { post } = Astro.props;
 ---
 
-<BaseLayout title={fullTitle} description={description} permalink={permalink} current="blog">
-  <header>
-    <p>{publishDate} ~ {readingTimeEstimate}</p>
-    <h1>{title}</h1>
-    <hr/>
-  </header>
-  <div class="container">
-    <article class="content">
-      <Content/>
-    </article>
-
-    <div class="share-buttons">
-      <a href={`https://www.linkedin.com/shareArticle?url=${encodeURIComponent(permalink)}`} target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
-      <a href={`https://x.com/intent/post?url=${encodeURIComponent(permalink)}&text=${encodeURIComponent('This post from @MitchelNijdam is awesome: ' + title)}`} target="_blank" rel="noopener noreferrer">Share on X</a>
-      <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(permalink)}`} target="_blank" rel="noopener noreferrer">Share on Facebook</a>
-    </div>
-
-    <hr/>
-    <Bio/>
-  </div>
-</BaseLayout>
-
-<style>
-  header {
-    text-align: center;
-  }
-
-  header h1 {
-    margin-bottom: 0.7em;
-  }
-
-  header p {
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    font-family: var(--font-family-sans);
-    font-weight: 600;
-  }
-
-  header hr {
-    min-width: 100px;
-    width: 30%;
-  }
-
-  .share-buttons {
-    margin: 1em 0;
-    text-align: center;
-  }
-
-  .share-buttons a {
-    margin: 0 0.5em;
-    text-decoration: none;
-    color: var(--text-secondary);
-    font-weight: bold;
-  }
-
-  .share-buttons a:hover {
-    text-decoration: underline;
-  }
-</style>
+<BlogPostPage post={post} lang="en" />

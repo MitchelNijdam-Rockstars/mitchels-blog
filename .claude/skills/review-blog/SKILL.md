@@ -13,15 +13,19 @@ If the user already named a post in the prompt (a slug, a number prefix, a title
 resolve it and skip to step 2. Otherwise list the three most recent:
 
 ```bash
-for f in $(ls src/data/blog-posts/*.md | sort -rV | head -3); do grep -H -E '^(title|publishDate):' "$f"; done
+for f in $(ls src/data/blog-posts/*/*.md | sort -rV | head -3); do grep -H -E '^(title|publishDate):' "$f"; done
 ```
+
+Posts live in a folder per language (`en/`, `nl/`). Include the language in the list when both
+versions of a post exist, and review the language the user asked for — a Dutch post is judged as
+Dutch writing, not as a translation of the English one.
 
 Present them as a numbered list, newest first, so the user can answer with just `1`:
 
 ```
-1. My ideal (full)stack in 2026 — 24 January 2026 (6-my-ideal-stack-in-2026.md)
-2. Is low code back... with AI? — 18 December 2025 (5-is-low-code-back.md)
-3. Camunda tradeoffs — 2 July 2025 (4-camunda-tradeoffs.md)
+1. My ideal (full)stack in 2026 — 2026-01-24 (en/6-my-ideal-stack-in-2026.md)
+2. Is low code back... with AI? — 2025-12-18 (en/5-is-low-code-back.md)
+3. Camunda tradeoffs — 2025-07-02 (en/4-camunda-tradeoffs.md)
 ```
 
 Add one line offering older posts if none of the three is the one they meant. Ask nothing else — one
@@ -29,10 +33,11 @@ question, then wait.
 
 ## 2. Read for context, not just the post
 
-Read the chosen post **and the two most recent other posts** in `src/data/blog-posts/`. The other two
+Read the chosen post **and the two most recent other posts in the same language**. The other two
 are the voice baseline: Mitchel writes in the first person, plain and concrete, opinionated, with real
-examples and numbers, and he is a Dutch native writing English. Reviewing without that baseline
-produces generic blog advice.
+examples and numbers. In English posts he is a Dutch native writing a second language, so watch for
+literal translations of Dutch idiom; in Dutch posts watch for the opposite — unnecessary anglicisms
+where a normal Dutch word exists. Reviewing without that baseline produces generic blog advice.
 
 Use the baseline to judge, not to homogenise:
 

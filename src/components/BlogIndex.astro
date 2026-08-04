@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts, postPath } from '../i18n/posts.js';
+import { defaultLang, languages } from '../i18n/ui.js';
+import { formatDate, localePath, useTranslations } from '../i18n/utils.js';
+
+export interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const allPosts = await getPosts(lang);
+
+// The blog index exists in every language, translated or not.
+const alternates = Object.fromEntries(
+    Object.keys(languages).map((code) => [code, localePath(code, '/blog')])
+);
+
+const tagsByCount = allPosts.reduce((acc, post) => {
+  const tags = post.data.tags || [];
+  tags.forEach(tag => {
+    if (!acc[tag]) {
+      acc[tag] = 0;
+    }
+    acc[tag]++;
+  });
+  return acc;
+}, {});
+
+const sortedTags = Object.entries(tagsByCount)
+.sort((a, b) => (b[1] as number) - (a[1] as number))
+.map(([tag]) => tag);
+
+const topFiveTags = sortedTags.slice(0, 5);
+const otherTags = sortedTags.slice(5);
+---
+
+<BaseLayout
+    title={t('blog.pageTitle')}
+    description={t('blog.pageDescription')}
+    alternates={alternates}
+    lang={lang}
+    current="blog"
+>
+  <div class="container">
+    <h1>{t('blog.heading')}</h1>
+
+    {sortedTags.length > 0 && (
+        <div class="tag-filter" data-tag-amount={sortedTags.length}>
+          {topFiveTags.map(tag => (
+              <button class="tag-button" data-tag={tag}>{tag}</button>
+          ))}
+          {otherTags.map(tag => (
+              <button class="tag-button tag-button-extra hide" data-tag={tag}>{tag}</button>
+          ))}
+          {sortedTags.length > 5 && (
+              <button class="tag-button" id="toggle-tags">...</button>
+          )}
+        </div>
+    )}
+
+    {allPosts.length === 0 && (
+        <p>
+          {t('blog.empty')}
+          {' '}
+          <a href={localePath(defaultLang, '/blog')}>{t('blog.emptyLink')}</a>
+        </p>
+    )}
+
+    {allPosts.map((post, index) => {
+      const href = postPath(post);
+      return (
+          <div>
+            {index !== 0 &&
+                <hr/>}
+            <div class="post-item" data-tags={post.data.tags.join()}>
+              <h2>
+                <a href={href}>{post.data.title}</a>
+              </h2>
+              <p>{post.data.description}</p>
+              <div class="post-item-footer">
+                <span class="post-item-date">— {formatDate(post.data.publishDate, lang)}</span>
+              </div>
+            </div>
+          </div>
+      )
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  h2,
+  .post-item-footer {
+    font-family: var(--font-family-sans);
+    font-weight: 700;
+  }
+
+  .post-item-date {
+    color: var(--text-secondary);
+    text-align: left;
+    text-transform: uppercase;
+    margin-right: 16px;
+  }
+
+  hr {
+    margin: 60px auto;
+  }
+
+  .tag-button.hide {
+    display: none;
+  }
+
+  .tag-button {
+    background: var(--background-body);
+    color: var(--text-main);
+    border: 2px solid var(--text-secondary);
+    border-radius: 4px;
+    padding: 0.5em 1em;
+    margin: 0 0.5em 0.5em 0;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .tag-button:hover {
+    background: var(--text-secondary);
+    color: var(--background-body);
+  }
+
+  .tag-button.selected {
+    background: var(--text-secondary);
+    color: var(--background-body);
+  }
+</style>
+
+<script define:vars={{ showLessLabel: t('blog.showLess') }}>
+  let showAllTags = false;
+
+  const tagFilter = document.querySelector('.tag-filter');
+  const amountOfTags = Number(tagFilter?.dataset.tagAmount ?? 0);
+
+  if (amountOfTags > 5) {
+    document.getElementById('toggle-tags').addEventListener('click', () => {
+      showAllTags = !showAllTags;
+      const buttons = document.querySelectorAll('.tag-button-extra');
+      buttons.forEach(button => {
+        button.classList.toggle('hide');
+      });
+      document.getElementById('toggle-tags').innerText = showAllTags ? showLessLabel : '...';
+    });
+  }
+
+  // Tag button selection toggle and filtering
+  document.querySelectorAll('.tag-button[data-tag]').forEach(button => {
+    button.addEventListener('click', () => {
+      button.classList.toggle('selected');
+      updatePostsFilter();
+    });
+  });
+
+  // Function to filter posts based on selected tags and filter logic
+  function updatePostsFilter() {
+    const selectedButtons = document.querySelectorAll('.tag-button.selected');
+    const selectedTags = Array.from(selectedButtons).map(btn => btn.dataset.tag);
+    const posts = document.querySelectorAll('.post-item');
+
+    posts.forEach(post => {
+      const postTags = post.dataset.tags.split(',');
+      let show;
+      if (selectedTags.length === 0) {
+        show = true;
+      } else {
+        // Show if any selected tag is present in postTags
+        show = selectedTags.some(tag => postTags.includes(tag));
+      }
+
+      post.parentElement.style.display = show ? '' : 'none';
+    });
+  }
+</script>

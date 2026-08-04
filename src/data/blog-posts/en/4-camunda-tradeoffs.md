@@ -1,7 +1,7 @@
 ---
 title: Camunda tradeoffs
 slug: camunda-tradeoffs
-publishDate: 2 July 2025
+publishDate: 2025-07-02
 description: What are the tradeoffs for using Camunda, a process engine, in backend development?
 tags: [ opinion, backend, spring-boot ]
 ---
