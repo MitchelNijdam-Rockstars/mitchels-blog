@@ -15,6 +15,8 @@ Hoewel ik dat laatste als grapje schrijf, schieten deze gedachten regelmatig doo
 
 In deze blog geef ik een optimistische blik op de toekomst van software ontwikkelaars.
 
+![Developer met een vragend gezicht achter zijn laptop](/assets/blog/7-what-is-a-developer-worth/confused-developer.webp)
+
 ## Meer dan code
 
 Zelf ben ik een IT opleiding gaan doen omdat ik wiskunde leuk vond (en er gelukkig ook goed in was). Daarnaast was ik geïntrigeerd door de magische machines die we computers noemen. Ik wilde tot op het niveau van de transistor begrijpen hoe het nou kon dat ik memes via internet op mijn scherm kon zien. Diep de techniek in! Toch bestond mijn opleiding maar gedeeltelijk uit bètavakken; het grootste deel ging over samenwerken, projectmatig werken, communiceren, schrijven en presenteren. Pas na een aantal jaren werken werd voor mij duidelijk dat dit precies de vaardigheden zijn die blijvend waarde leveren.
@@ -56,3 +58,5 @@ Als developers kunnen we deze ontwikkelingen niet negeren. Sommige bedrijven zul
 Dat kunstmatige intelligentie veel impact gaat hebben op het vak softwareontwikkelaar is duidelijk. Het zal delen van het vak beter kunnen dan mensen, zoals het schrijven van code. Gelukkig is code schrijven lang niet het belangrijkste wat developers te bieden hebben: met hun menselijke soft skills zijn ze een kritische schakel tussen “de business” en “de techniek”. Begrijpen wat er gebouwd moet worden en waarom, vereist kritisch denken, empathie en emotioneel begrip. AI zal dat nooit over kunnen nemen.
 
 Dit is geen vrijbrief om de ontwikkelingen te negeren, integendeel. Door AI-tools voor je te laten werken in plaats van tegen je is kennis over de nieuwe tooling nodig. Hoe ga jij ervoor zorgen dat je eigenaarschap over je werk blijft houden, en geen menselijke AI-proxy wordt?
+
+![Een robot en een mens geven elkaar een high five naast een beker op een podium met de tekst "human developer"](/assets/blog/7-what-is-a-developer-worth/human-dev-and-ai.webp)
