@@ -1,13 +1,13 @@
 ---
 title: Wat is een developer nog waard?
 slug: wat-is-een-developer-nog-waard
-publishDate: 2026-08-07
+publishDate: 2026-08-05
 description: |
   AI agents nemen steeds meer werk over dat ik eerst zelf deed. Wat blijft er dan over
   waar ik als developer waarde toevoeg?
 tags: [ AI, opinion, programming, personal ]
 ---
-*“... implement this feature and don’t make mistakes”*, zeg ik tegen mijn AI coding agent. De agent, in essentie niets meer dan een veredelde chatbot, gaat aan de slag. Het zoekt door de bestaande code, vindt documentatie van een library en maakt een overzichtelijk plan. Ik scan het plan even kort, zie geen onjuistheden en druk op enter. In de 6 minuten die volgen genereert deze agent een volledig nieuwe feature in mijn applicatie. 500 regels code, getest en wel. En ik? Ik zit erbij en kijk ernaar.
+*“... implement this feature and don’t make mistakes”*, zeg ik tegen mijn AI coding agent. De agent, in essentie niets meer dan een veredelde chatbot, gaat aan de slag. Het zoekt door de bestaande code, vindt documentatie van een library en maakt een overzichtelijk plan. Ik scan het plan even kort, zie geen onjuistheden en druk op enter. In de 6 minuten die volgen genereert deze agent een volledig nieuwe feature in mijn applicatie. 1000 regels code, getest en wel. En ik? Ik zit erbij en kijk ernaar.
 
 In het afgelopen jaar is er veel veranderd in de uitvoering van mijn werk. Meer dan in de 7 jaar daarvoor bij elkaar. Impactvolle veranderingen in kunstmatige intelligentie volgen elkaar in rap tempo op. Zo blijkt uit [onderzoek van Sonar](https://www.sonarsource.com/the-state-of-code/developer-survey-report/) dat 72% van ontwikkelaars iedere dag AI-tools gebruikt en dat 42% van nieuwe code AI-gegenereerd is. Dit dwingt elke softwareontwikkelaar om na te denken over zijn of haar identiteit. Vind ik code schrijven zo leuk, dat ik ongelukkig word als dat wegvalt? Wordt al mijn kennis zometeen ineens waardeloos? En de belangrijkste vraag: word ik straks timmerman of hovenier?
 
@@ -29,15 +29,15 @@ Een andere geweldige skill is het kunnen inbeelden van hoe de gebruikers van je 
 
 > Code schrijven is niet mijn belangrijkste taak meer. Begrijpen wat er gebouwd moet worden wel.
 
-Het goed kunnen verwoorden van gedachten, technische instructies en product requirements gaat een steeds belangrijkere rol spelen. We zullen steeds meer in menselijke taal tegen de computer gaan praten; zowel voor het bouwen, als voor het gebruiken van software. Door het schrijven van goede prompts en context zal de kwaliteit van de output van AI ook evenredig omhoog gaan. Zo verandert de rol van ‘software schrijver’, naar ‘software architect + product owner + tester'. Wij bedenken wat er gebouwd moet worden, en welke strategische keuzes AI moet meenemen. De agent schrijft de code. En als AI straks die andere taken ook beter kan? Dan bewegen wij weer mee.
+Het goed kunnen verwoorden van gedachten, technische instructies en product requirements gaat een steeds belangrijkere rol spelen. We zullen steeds meer in menselijke taal tegen de computer gaan praten; zowel voor het bouwen, als voor het gebruiken van software. Door het schrijven van goede prompts en context zal de kwaliteit van de output van AI ook evenredig omhoog gaan. Zo verandert de rol van "software schrijver", naar "software architect + product owner + tester". Wij bepalen wat er gebouwd moet worden, en welke strategische keuzes AI moet meenemen. De agent schrijft de code. En als AI straks die andere taken ook beter kan? Dan bewegen wij weer mee.
 
 ## AI mist iets belangrijks
 
-Kritisch denken is iets wat AI per definitie niet kan. Het denkt namelijk niet. Het is een voorspelmachine - ja, een hele goede - die tekst produceert op basis van wat het geleerd heeft. “Maar mensen doen dat eigenlijk ook”, hoor ik wel eens, met de intentie om AI en mens gelijk te trekken. Dit vind ik veel te kort door de bocht, en beschouw ik zelfs als een belediging naar het menselijke ras. Wij hebben namelijk geleerd door ervaringen in de echte wereld. AI heeft dat niet.
+Kritisch denken is iets wat AI per definitie niet kan. Het denkt namelijk niet. Het is een voorspelmachine - ja, een hele goede - die tekst produceert op basis van wat het geleerd heeft. “Maar mensen doen dat eigenlijk ook” hoor ik wel eens, met de intentie om AI en mens gelijk te trekken. Dit vind ik veel te kort door de bocht, en beschouw ik zelfs als een belediging naar het menselijke ras. Wij hebben namelijk geleerd door ervaringen in de echte wereld. AI heeft dat niet.
 
 Of AI nooit zelfbewust kan worden, kan ik niet claimen. We weten immers nog niet genoeg over bewustzijn. Maar het zal nooit voelen zoals mensen voelen, iets wat nodig is om menselijke beslissing te nemen.
 
-Daarnaast wil een AI zelf niets. Ja, het krijgt instructies van mensen over wat het zou moeten willen en kan dat meenemen in zijn besluiten. Maar de huidige AI-modellen zie ik puur als een taakgerichte machine: je definieert wat je wil, en de agent probeert de taak te volbrengen.
+Daarnaast wil een AI zelf niets. Ja, het krijgt instructies van mensen over wat het zou moeten willen en kan dat meenemen in zijn besluiten. Maar de huidige AI-modellen zie ik puur als taakgerichte machines: je definieert wat je wil, en de agent probeert de taak te volbrengen.
 
 > Een AI wil niets uit zichzelf. Het voert uit wat wij vragen.
 
@@ -55,7 +55,7 @@ Gelukkig had de ontwikkelaar die de coding agent had geconfigureerd hem geen toe
 
 > Dit klinkt als een hypothetisch schrikbeeld. Het is [al echt gebeurd](https://tim-schipper.nl/en/blog/the-day-claude-deleted-my-database).
 
-Voor een bedrijf waarbij software het product is, zal dit funest zijn. De vraag is: wie is hiervoor verantwoordelijk? Bij wie kan de schade verhaald worden?
+Voor een bedrijf waarbij software het product is, zal dit funest zijn. De vraag is: wie is hiervoor verantwoordelijk? Op wie kan de schade worden verhaald? De AI bedrijven zullen in ieder geval geen verantwoordelijkheid claimen.
 
 Mijn punt is niet dat menselijke developers beter zouden zijn omdat daar schade op verhaald kan worden. Mijn punt is dat dit überhaupt nooit zou zijn gebeurd als een mens deze refactor had uitgevoerd. Mensen hebben een gevoel van verantwoordelijkheid. Ze kunnen over het algemeen goed inschatten of een actie consequenties zal hebben die negatief uit zullen pakken. Mensen maken ook fouten, maar andere type fouten dan AI. Wellicht is dit een oplosbaar probleem, maar op dit moment de realiteit.
 
@@ -63,7 +63,7 @@ Mijn punt is niet dat menselijke developers beter zouden zijn omdat daar schade 
 
 Natuurlijk erken ik ook dat AI alleen maar beter zal worden. Het feit dat al meerdere keren een [nieuwe ARC-AGI benchmark](https://arcprize.org/blog/announcing-arc-agi-2-and-arc-prize-2025) nodig was omdat de modellen de vorige test te goed onder de knie kregen, is niet voor niks. Eerder dit jaar kondigde Anthropic nog [Project Glasswing](https://www.anthropic.com/glasswing) aan: een AI model dat ze zien als gevaarlijk en daardoor niet uitrollen naar het publiek. Het is zo goed in coderen, dat het beveiligingslekken kan vinden in alle populaire browsers en besturingssystemen. Systemen gecodeerd door mensen.
 
-Als developers kunnen we deze ontwikkelingen niet negeren. Sommige bedrijven zullen minder snel de nieuwe manier van werken omarmen, maar helemaal niets aan AI uitbesteden zorgt voor een achterstand op mensen die dat wel doen.
+Als developers kunnen we deze ontwikkelingen niet negeren. Het gaat zorgen voor snelheid en efficiëntie. Sommige bedrijven zullen minder snel de nieuwe manier van werken omarmen, maar helemaal niets aan AI uitbesteden zorgt voor een achterstand op mensen die dat wel doen.
 
 Het leren van een nieuwe techniek is voor ons gelukkig niet nieuw; de IT is altijd een sector geweest waar je bij moet blijven.
 
